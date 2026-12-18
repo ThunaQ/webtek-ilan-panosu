@@ -6,6 +6,88 @@
   <title>Staj ve İş İlanı Panosu</title>
 </head>
 <body>
-  <h1>Staj ve İş İlanı Panosu</h1>
+  <header>
+    <div class="kapsayici ust-bar">
+      <h1>Staj ve İş İlanı Panosu</h1>
+      <nav aria-label="Ana menü">
+        <a href="#ilanlar-bolumu">İlanlar</a>
+        <a href="#basvuru-bolumu">Başvuru</a>
+      </nav>
+    </div>
+    <script src="form.js" defer></script>
+  </header>
+
+  <main class="kapsayici">
+    <section id="ilanlar-bolumu" aria-labelledby="ilanlar-baslik">
+      <h2 id="ilanlar-baslik">İlanlar</h2>
+      <p id="durum" role="status"></p>
+      <ul id="ilanlar"></ul>
+    </section>
+
+    <section id="basvuru-bolumu" aria-labelledby="basvuru-baslik">
+      <h2 id="basvuru-baslik">Başvuru</h2>
+      <form id="basvuru">
+  <div class="alan-grubu">
+    <label for="ad-soyad">Ad soyad</label>
+    <input id="ad-soyad" name="ad-soyad" type="text" required>
+  </div>
+
+  <div class="alan-grubu">
+    <label for="eposta">E-posta</label>
+    <input id="eposta" name="eposta" type="email" required>
+  </div>
+
+  <div class="alan-grubu">
+    <label for="telefon">Cep telefonu</label>
+    <input
+      id="telefon"
+      name="telefon"
+      type="tel"
+      pattern="05[0-9]{9}"
+      title="05 ile başlayan 11 rakam girin (ör. 05321234567)."
+      placeholder="05321234567"
+      required
+    >
+  </div>
+
+  <div class="alan-grubu">
+    <label for="baglanti">GitHub ya da CV bağlantınız</label>
+    <input
+      id="baglanti"
+      name="baglanti"
+      type="url"
+      placeholder="https://github.com/ThunaQ"
+      required
+    >
+  </div>
+
+  <div class="alan-grubu">
+    <label for="ilgi-alani">İlgilendiğiniz alan</label>
+    <select id="ilgi-alani" name="ilgi-alani" required>
+      <option value="">Seçiniz</option>
+      <option value="on-yuz">Ön yüz</option>
+      <option value="arka-uc">Arka uç</option>
+      <option value="veri">Veri</option>
+      <option value="sistem">Sistem</option>
+    </select>
+  </div>
+
+  <div class="onay-satiri">
+    <input id="onay" name="onay" type="checkbox" required>
+    <label for="onay">Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
+  </div>
+
+  <button type="submit">Başvur</button>
+</form>
+
+<p id="basvuru-ileti" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="kapsayici">
+      <p>Tunahan Akgül — 2026</p>
+    </div>
+  </footer>
 </body>
 </html>
