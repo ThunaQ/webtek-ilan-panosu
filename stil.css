@@ -215,3 +215,57 @@ footer {
 footer p {
   margin: 0;
 }
+/* Adım 4: mobile-first ızgara */
+#ilanlar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.kart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem;
+  background: var(--yuzey);
+  border: 1px solid var(--kenar);
+  border-top: 3px solid var(--ana);
+  border-radius: var(--yaricap);
+}
+
+.kart h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.kart p {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: 0.93rem;
+}
+
+.denetimler {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .denetimler {
+    grid-template-columns: 220px 1fr;
+  }
+
+  #ilanlar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  #ilanlar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
