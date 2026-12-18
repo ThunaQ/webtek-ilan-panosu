@@ -1,5 +1,5 @@
-// app.js: ilanlar.json dosyasını okur, ilanları kart olarak basar, süzer ve listeyi yönetir.
-// Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
+// app.js: ilanları veri.js modülünden alır, süzer ve localStorage listesini yönetir.
+import { ilanlariGetir } from "./veri.js";
 
 const ADRES = "ilanlar.json";
 const LISTE_ANAHTARI = "basvuracaklarim";
@@ -79,7 +79,6 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
-// Seçili alana ve arama metnine göre ilanları süzer.
 function filtreleVeCiz() {
   const seciliAlan = $("#alan").value;
   const aranan = $("#arama").value.trim().toLocaleLowerCase("tr-TR");
@@ -94,23 +93,6 @@ function filtreleVeCiz() {
   });
 
   ciz(suzulmus);
-}
-
-async function baslat() {
-  sayaciGuncelle();
-  durum("yukleniyor", "İlanlar yükleniyor…");
-  try {
-    const yanit = await fetch(ADRES);
-
-    if (!yanit.ok) {
-      throw new Error(`HTTP hatası: ${yanit.status}`);
-    }
-
-    ilanlar = await yanit.json();
-    filtreleVeCiz();
-  } catch (hata) {
-    durum("hata", "İlanlar yüklenemedi: " + hata.message);
-  }
 }
 
 $("#alan").addEventListener("change", filtreleVeCiz);
@@ -139,5 +121,16 @@ $("#ilanlar").addEventListener("click", (olay) => {
   listeKaydet();
   sayaciGuncelle();
 });
+
+async function baslat() {
+  sayaciGuncelle();
+  durum("yukleniyor", "İlanlar yükleniyor…");
+  try {
+    ilanlar = await ilanlariGetir(ADRES);
+    filtreleVeCiz();
+  } catch (hata) {
+    durum("hata", "İlanlar yüklenemedi: " + hata.message);
+  }
+}
 
 baslat();
