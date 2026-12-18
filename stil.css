@@ -269,3 +269,32 @@ footer p {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.bolum-basligi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.bolum-basligi h2 {
+  margin: 0;
+}
+
+#liste-sayisi {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--ana-acik);
+  border: 1px solid var(--ana);
+  color: var(--ana-koyu);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.basvur {
+  margin-top: auto;
+  align-self: flex-start;
+}
