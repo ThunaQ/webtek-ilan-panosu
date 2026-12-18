@@ -1,0 +1,217 @@
+:root {
+  --ton: 59;
+  --ana: hsl(var(--ton) 60% 35%);
+  --ana-koyu: hsl(var(--ton) 65% 24%);
+  --ana-acik: hsl(var(--ton) 45% 93%);
+  --zemin: hsl(var(--ton) 20% 97%);
+  --yuzey: #ffffff;
+  --kenar: hsl(var(--ton) 20% 82%);
+  --metin: #1a1a12;
+  --metin-ikincil: #4f4f42;
+  --buton-metin: #121208;
+  --hata: #9e2a2b;
+  --hata-zemin: #fdf2f2;
+  --yaricap: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--metin);
+  background: var(--zemin);
+}
+
+.kapsayici {
+  width: min(1160px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+header {
+  background: var(--yuzey);
+  border-bottom: 3px solid var(--ana);
+}
+
+.ust-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: var(--ana);
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  color: var(--ana-koyu);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  padding-block: 0.15rem;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--ana);
+  border-bottom-color: var(--ana);
+}
+
+main {
+  padding-block: 2rem 3rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+section {
+  scroll-margin-top: 1rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  color: var(--ana);
+}
+
+.alan-grubu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--metin);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--metin);
+  background: var(--yuzey);
+  border: 1px solid var(--kenar);
+  border-radius: var(--yaricap);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ana);
+  outline-offset: 2px;
+}
+
+#durum {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--yaricap);
+  font-size: 0.95rem;
+}
+
+#durum:empty {
+  display: none;
+}
+
+#durum[data-durum="yukleniyor"] {
+  background: var(--ana-acik);
+  color: var(--ana-koyu);
+}
+
+#durum[data-durum="bos"] {
+  background: var(--yuzey);
+  border: 1px dashed var(--kenar);
+  color: var(--metin-ikincil);
+}
+
+#durum[data-durum="hata"] {
+  background: var(--hata-zemin);
+  border: 1px solid var(--hata);
+  color: var(--hata);
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border-radius: var(--yaricap);
+  border: 1px solid var(--ana-koyu);
+  background: var(--ana);
+  color: var(--buton-metin);
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background: var(--ana-koyu);
+  color: #ffffff;
+}
+
+#basvuru {
+  max-width: 560px;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--yuzey);
+  border: 1px solid var(--kenar);
+  border-radius: var(--yaricap);
+}
+
+.onay-satiri {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.onay-satiri input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--ana);
+}
+
+.onay-satiri label {
+  font-weight: 400;
+}
+
+#basvuru button[type="submit"] {
+  justify-self: start;
+}
+
+#basvuru-ileti {
+  min-height: 1.4rem;
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+  color: var(--ana-koyu);
+}
+
+footer {
+  border-top: 1px solid var(--kenar);
+  background: var(--yuzey);
+  padding-block: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--metin-ikincil);
+}
+
+footer p {
+  margin: 0;
+}
